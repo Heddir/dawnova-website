@@ -316,7 +316,7 @@ export default function Home() {
     // is the asset Dawnova Capital will underwrite lending against. The rest of
     // this answer is deliberately loose on mechanism until the beta says what
     // merchants actually use.
-    { q: 'What will Dawnova Commerce cost?', a: 'Free to start, and free to stay on the Starter plan. When we do charge, most of it will be a small share of the payments you take through Dawnova, and orders you record by hand are never charged. Exact pricing is set after the beta, from what merchants actually use rather than a guess made in advance.' },
+    { q: 'What will Dawnova Commerce cost?', a: 'Free for your first month, on any plan. After that, you pick the plan that fits your store. Most of it is a small share of the payments you take through Dawnova, and orders you record by hand are never charged. Exact pricing is set after the beta, from what merchants actually use rather than a guess made in advance.' },
     { q: 'How is Dawnova different from Bumpa or Shopify?', a: 'Every other platform treats WhatsApp as an add-on. We built WhatsApp as the foundation, because that is where Nigerian businesses operate.' },
     // CAPEM appears exactly once on the site now — here, where someone who has
     // seen the name in a document can look it up. It is an internal framework,
@@ -1235,7 +1235,7 @@ export default function Home() {
                   {/* The pricing promise, stated once beside the form. The full
                       version is in the FAQ. No numbers anywhere until after the
                       beta, so nothing here can turn out to be wrong. */}
-                  <p style={{fontSize:'.74rem',color:'#F5F3ED',marginTop:6,position:'relative',fontFamily:"'Space Grotesk',sans-serif"}}>Free to start. You won&apos;t pay us before Dawnova has made you money.</p>
+                  <p style={{fontSize:'.74rem',color:'#F5F3ED',marginTop:6,position:'relative',fontFamily:"'Space Grotesk',sans-serif"}}>Free for your first month, no card required.</p>
 
                   {/* WhatsApp link — only shows once you fill in the real number
                       at the top of this file. Until then it stays hidden. */}
