@@ -10,12 +10,12 @@ export function Header() {
           <Logo height={30} />
         </Link>
         <nav className="nav" aria-label="Main">
-          <a className="nav__link" href="/#for">Who it&apos;s for</a>
-          <a className="nav__link" href="/#how">How it works</a>
-          <a className="nav__link" href="/#seal">The Seal</a>
-          <a className="nav__link" href="/#pricing">Pricing</a>
-          <a className="nav__link" href="/#faq">FAQ</a>
-          <a className="btn btn--primary btn--sm" href="/#join">Join the beta</a>
+          <Link className="nav__link" href="/#for">Who it&apos;s for</Link>
+          <Link className="nav__link" href="/#how">How it works</Link>
+          <Link className="nav__link" href="/#seal">The Seal</Link>
+          <Link className="nav__link" href="/#pricing">Pricing</Link>
+          <Link className="nav__link" href="/#faq">FAQ</Link>
+          <Link className="btn btn--primary btn--sm" href="/#join">Join the beta</Link>
         </nav>
       </div>
     </header>
@@ -36,11 +36,11 @@ export function Footer() {
           <div>
             <h3>Product</h3>
             <ul>
-              <li><a href="/#for">Who it&apos;s for</a></li>
-              <li><a href="/#how">How it works</a></li>
-              <li><a href="/#seal">The Seal</a></li>
-              <li><a href="/#pricing">Pricing</a></li>
-              <li><a href="/#faq">FAQ</a></li>
+              <li><Link href="/#for">Who it&apos;s for</Link></li>
+              <li><Link href="/#how">How it works</Link></li>
+              <li><Link href="/#seal">The Seal</Link></li>
+              <li><Link href="/#pricing">Pricing</Link></li>
+              <li><Link href="/#faq">FAQ</Link></li>
             </ul>
           </div>
           <div>

@@ -16,7 +16,7 @@ export default function RotatingWord() {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (reduce.matches) return
-    setRunning(true)
+    const start = window.setTimeout(() => setRunning(true), 0)
     let timer = window.setInterval(() => setI((n) => (n + 1) % WORDS.length), HOLD_MS)
     // Stop while the tab is hidden, so the word doesn't race ahead in the background.
     const onVis = () => {
@@ -25,6 +25,7 @@ export default function RotatingWord() {
     }
     document.addEventListener('visibilitychange', onVis)
     return () => {
+      window.clearTimeout(start)
       window.clearInterval(timer)
       document.removeEventListener('visibilitychange', onVis)
     }
