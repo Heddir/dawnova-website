@@ -10,6 +10,7 @@ export function Header() {
           <Logo height={30} />
         </Link>
         <nav className="nav" aria-label="Main">
+          <a className="nav__link" href="/#for">Who it&apos;s for</a>
           <a className="nav__link" href="/#how">How it works</a>
           <a className="nav__link" href="/#seal">The Seal</a>
           <a className="nav__link" href="/#pricing">Pricing</a>
@@ -35,6 +36,7 @@ export function Footer() {
           <div>
             <h3>Product</h3>
             <ul>
+              <li><a href="/#for">Who it&apos;s for</a></li>
               <li><a href="/#how">How it works</a></li>
               <li><a href="/#seal">The Seal</a></li>
               <li><a href="/#pricing">Pricing</a></li>

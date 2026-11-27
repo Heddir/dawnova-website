@@ -2,7 +2,7 @@
 
 # Dawnova website
 
-Marketing site and beta waitlist for Dawnova, the WhatsApp seller tool whose Seal proves a payment happened. Tagline: "Every sale, proven."
+Marketing site and beta waitlist for Dawnova: checkout, records and sealed receipts for any business that sells in chat (shops, food, digital, provisions, services, stays). The Seal proves a payment happened. Tagline: "Every sale, proven."
 
 ## Stack
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript. Read `node_modules/next/dist/docs/` before writing Next code (see AGENTS.md).
@@ -20,6 +20,7 @@ Marketing site and beta waitlist for Dawnova, the WhatsApp seller tool whose Sea
 
 ## Copy rules
 - Plain, short sentences, the way a Lagos seller talks. No hype words (revolutionary, seamless, unlock, empower, game-changer), no em dashes, no emoji in headings.
+- Audience: every business that sells in chat, never only one niche. Business types and their status (beta vs mid 2027) live in `app/components/BusinessTypes.tsx`.
 - Prices: Free is 0.5% per checkout order capped at ₦500; Pro is ₦5,000 a month with no Dawnova fee. Paystack's own fee is separate and must always be described as going to Paystack.
 - Every statistic needs a named source on the page.
 - Do not show fake testimonials, fake user counts or fake logos. The waitlist counter only appears after `showCounterAfter` sign-ups.
@@ -29,7 +30,7 @@ Marketing site and beta waitlist for Dawnova, the WhatsApp seller tool whose Sea
 - No stock illustrations, gradient blobs, glassmorphism or three-identical-card feature grids.
 - No new dependencies without a reason written in the PR.
 - Keep phone width working: grids use `minmax(0,1fr)`; test at 375px and in dark mode before shipping.
-- Respect `prefers-reduced-motion` for every animation.
+- Respect `prefers-reduced-motion` for every animation. The hero word rotation (`RotatingWord.tsx`) and scroll reveals (`.reveal`) already do.
 
 ## Commands
 - `npm install`, then `npm run dev` (http://localhost:3000)

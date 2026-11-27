@@ -4,12 +4,14 @@ import { Mark } from './components/brand'
 import WaitlistForm from './components/WaitlistForm'
 import ReceiptChecker from './components/ReceiptChecker'
 import FeeCalculator from './components/FeeCalculator'
+import RotatingWord from './components/RotatingWord'
+import BusinessTypes from './components/BusinessTypes'
 import { whatsappLink } from './site-config'
 
 // Copy rules (see CLAUDE.md): plain words, sentence case, "you" for the seller,
 // "your buyer" for their customer, every number real or marked as an example.
 
-const WA_JOIN = 'Hello Dawnova, I sell on WhatsApp and I want to join the beta.'
+const WA_JOIN = 'Hello Dawnova, I sell in chat and I want to join the beta.'
 
 function Tear() {
   return <div className="tear" aria-hidden="true" />
@@ -83,7 +85,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'What is the Seal?',
-    a: 'A mark that appears only on payments Dawnova has confirmed with the bank. Your buyer can open a sealed receipt from a link or QR code and see who was paid, how much, for what and when. Nobody can add a Seal by hand or buy one.',
+    a: 'A mark that appears only on payments Dawnova has confirmed with the bank. Anyone can scan the QR on a sealed receipt with a phone camera, or type its code, and see who was paid, how much, for what and when, on dawnova.shop. A copied Seal picture has no record behind it, so the check shows it up at once.',
   },
   {
     q: 'Do my buyers need to download an app?',
@@ -94,8 +96,12 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: 'Yes. You can record any order in Dawnova in a few seconds, however it was paid, so all your sales are in one place. Only payments made through Dawnova checkout get a Seal and count toward your Proven profile.',
   },
   {
+    q: 'Can my kind of business use Dawnova?',
+    a: 'If you take orders in chat and get paid by transfer, card or USSD, yes. Shops, food sellers, digital creators and provision stores are in the beta. Bookings for services, hotels and shortlets follow in mid 2027.',
+  },
+  {
     q: 'When can I start?',
-    a: 'The beta opens to the first 50 sellers in March 2027, starting with fashion and beauty sellers. Join the list and we will contact you before then.',
+    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Join the list and tell us what you sell.',
   },
   {
     q: 'What happens to my data?',
@@ -116,14 +122,17 @@ export default function Home() {
         <section className="hero">
           <div className="wrap hero__grid">
             <div className="hero__copy">
-              <p className="hero__kicker"><Mark size={18} /> For sellers on WhatsApp and Instagram</p>
-              <h1>Every sale,<br />proven.</h1>
+              <p className="hero__kicker"><Mark size={18} /> For anyone who sells in chat</p>
+              <h1>
+                <span className="skip">Every sale, proven.</span>
+                <span aria-hidden="true" className="hero__stack">Every<br /><RotatingWord /><br />proven.</span>
+              </h1>
               <p className="hero__lead">
-                A free sales record and checkout link for the orders you take in chat. When your buyer pays through Dawnova, they get a sealed receipt anyone can check, and every sale builds your name.
+                Checkout links, a sales record and sealed receipts for shops, kitchens, guest houses, creators and provision stores. Your buyer pays, the bank confirms it, and they get a receipt anyone can check.
               </p>
               <WaitlistForm id="hero" />
               <p className="hero__note">
-                Free forever · Beta opens to 50 sellers in March 2027 ·{' '}
+                Free forever · 100 founding businesses from March 2027 ·{' '}
                 <a href={whatsappLink(WA_JOIN)} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
               </p>
             </div>
@@ -138,35 +147,53 @@ export default function Home() {
 
         {/* Problem */}
         <section className="section" aria-labelledby="problem-title">
-          <div className="wrap problem">
-            <h2 id="problem-title" className="display">A screenshot is not proof.</h2>
-            <div className="problem__body">
+          <div className="wrap">
+            <div className="problem reveal">
+              <h2 id="problem-title" className="display">A screenshot is not proof.</h2>
               <p className="lead">
-                Nigerians buy from strangers in chat every day, and neither side can prove anything. Alerts can be faked. Reviews can be typed by anyone. Honest sellers look exactly like the scammers.
+                Fake transfer receipts are now sold online for a few hundred naira. Buyers send them, sellers ship, and the money never arrives. Honest sellers lose too: buyers who have been burnt won&apos;t pay a stranger first.
               </p>
-              <div className="stats">
-                <div className="stat">
-                  <p className="stat__num">83%</p>
-                  <p>of Nigerians surveyed have bought something through social media.</p>
-                </div>
-                <div className="stat">
-                  <p className="stat__num">57%</p>
-                  <p>of those who were scammed online say it happened on social media.</p>
-                </div>
+            </div>
+            <div className="stats stats--three reveal">
+              <div className="stat">
+                <p className="stat__num">52%</p>
+                <p>of 330 traders surveyed had fallen for a fake transaction at least once. 15% stopped accepting transfers.</p>
+                <p className="source">
+                  <a href="https://saharareporters.com/2026/09/20/investigation-how-online-platform-slipcraft-helps-scammers-fake-transfers-generate" target="_blank" rel="noopener noreferrer">Sahara Reporters</a>, September 2026
+                </p>
               </div>
-              <p className="source">
-                Visa survey by Wakefield Research, 2026, reported by{' '}
-                <a href="https://www.newsghana.com.gh/most-nigerians-now-shop-with-ai-visa-finds/" target="_blank" rel="noopener noreferrer">News Ghana</a>.
-              </p>
+              <div className="stat">
+                <p className="stat__num">83%</p>
+                <p>of Nigerians surveyed have bought something through social media.</p>
+                <p className="source">
+                  Visa and Wakefield Research, 2026, via <a href="https://www.newsghana.com.gh/most-nigerians-now-shop-with-ai-visa-finds/" target="_blank" rel="noopener noreferrer">News Ghana</a>
+                </p>
+              </div>
+              <div className="stat">
+                <p className="stat__num">57%</p>
+                <p>of those scammed online say it happened on social media.</p>
+                <p className="source">Same Visa survey, 2026</p>
+              </div>
             </div>
           </div>
         </section>
 
+        {/* Every kind of business */}
+        <section className="section section--sunken" id="for" aria-labelledby="for-title">
+          <div className="wrap">
+            <div className="for__head reveal">
+              <h2 id="for-title" className="h2">One Dawnova, whatever you sell.</h2>
+              <p className="lead">Pick your kind of business. You get the same checkout and Seal, with the tools that business needs.</p>
+            </div>
+            <BusinessTypes />
+          </div>
+        </section>
+
         {/* How it works */}
-        <section className="section section--sunken" id="how" aria-labelledby="how-title">
+        <section className="section" id="how" aria-labelledby="how-title">
           <div className="wrap">
             <h2 id="how-title" className="h2 center">From &quot;how do I pay?&quot; to proof, in one chat.</h2>
-            <ol className="flow">
+            <ol className="flow reveal">
               <li className="flow__step">
                 <div className="screen">
                   <div className="screen__bar"><Mark size={14} /> Order #1042</div>
@@ -228,6 +255,12 @@ export default function Home() {
                 <li>Opens from a link or a QR code, with nothing to install.</li>
                 <li>Can&apos;t be added by hand, bought, or copied onto another receipt.</li>
               </ul>
+              <ol className="howcheck">
+                <li><span><b>Scan the QR</b> with any phone camera, or type the code.</span></li>
+                <li><span><b>Check the address</b> says dawnova.shop. Nowhere else.</span></li>
+                <li><span><b>See what the bank confirmed.</b> A faked picture has no record behind it.</span></li>
+              </ol>
+              <p className="seal__next">Later in 2027: signed Seals that can be checked even without internet.</p>
             </div>
             <ReceiptChecker />
           </div>
@@ -235,7 +268,7 @@ export default function Home() {
 
         {/* Proven profile */}
         <section className="section" aria-labelledby="proven-title">
-          <div className="wrap split">
+          <div className="wrap split reveal">
             <figure className="split__media">
               <article className="profile" aria-label="Example Proven profile">
                 <div className="profile__top">
@@ -274,12 +307,12 @@ export default function Home() {
 
         {/* Everyday tools */}
         <section className="section section--sunken" aria-labelledby="tools-title">
-          <div className="wrap tools">
+          <div className="wrap tools reveal">
             <h2 id="tools-title" className="h2">And the everyday tools, done properly.</h2>
             <dl className="tools__list">
-              <div><dt>Sales that add up</dt><dd>Paid and hand-recorded orders in one place, with today, this week and this month counted for you.</dd></div>
+              <div><dt>Sales that add up</dt><dd>Paid and hand-recorded orders in one place, with today, this week and this month counted for you. Export it all any time.</dd></div>
               <div><dt>Status cards</dt><dd>Turn a product into a WhatsApp Status image with its price and link in one tap.</dd></div>
-              <div><dt>A shop page</dt><dd>One link with all your products that buyers can order from directly.</dd></div>
+              <div><dt>One link for everything</dt><dd>Your shop, menu, files or booking page at one address buyers can order from.</dd></div>
               <div><dt>Help from a person</dt><dd>Questions answered on WhatsApp between 9am and 9pm.</dd></div>
             </dl>
           </div>
@@ -299,7 +332,7 @@ export default function Home() {
                   <ul>
                     <li>Seal, buyer confirmation, Proven profile</li>
                     <li>Unlimited hand-recorded orders</li>
-                    <li>Up to 50 products</li>
+                    <li>Up to 50 listings: products, menu items, rooms or services</li>
                     <li>Shop page at dawnova.shop/yourname</li>
                   </ul>
                 </div>
@@ -309,7 +342,7 @@ export default function Home() {
                   <p className="plan__fee">No Dawnova fee. Or ₦50,000 a year.</p>
                   <ul>
                     <li>Everything in Free</li>
-                    <li>Unlimited products, 3 staff accounts</li>
+                    <li>Unlimited listings, 3 staff accounts</li>
                     <li>Your own domain, no Dawnova branding</li>
                     <li>Full history, best sellers, repeat buyers</li>
                   </ul>
@@ -356,8 +389,8 @@ export default function Home() {
         <section className="wrap" id="join" aria-labelledby="join-title">
           <div className="cta">
             <div>
-              <h2 id="join-title" className="display">Be one of the first 50.</h2>
-              <p className="lead">The beta opens in March 2027, starting with fashion and beauty sellers. Join the list and we will contact you before then.</p>
+              <h2 id="join-title" className="display">Be one of the founding 100.</h2>
+              <p className="lead">The beta opens in March 2027 with 20 businesses of each kind. Founding businesses keep a badge on their Proven profile for good. Join the list and tell us what you sell.</p>
             </div>
             <div>
               <WaitlistForm id="join" />

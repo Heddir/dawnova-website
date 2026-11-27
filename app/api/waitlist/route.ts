@@ -68,7 +68,9 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { email, company, elapsedMs } = body
+    const { email, company, elapsedMs, businessType } = body
+    const ALLOWED_TYPES = ['shop', 'food', 'digital', 'provisions', 'services', 'stays', 'other']
+    const cleanType = typeof businessType === 'string' && ALLOWED_TYPES.includes(businessType) ? businessType : null
 
     // DEFENCE 1 — Honeypot. 'company' is an invisible field no human ever
     // sees. If anything arrived in it, it was a script. We return a normal
@@ -125,14 +127,18 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { error } = await supabase
+    // business_type is added by supabase/migrations/20261127_waitlist_business_type.sql.
+    // Until that migration has run, the column does not exist, so we retry without
+    // it rather than lose the sign-up.
+    let { error } = await supabase
       .from('waitlist')
-      .insert([
-        {
-          email: sanitizedEmail,
-          source: 'website_v2',
-        },
-      ])
+      .insert([{ email: sanitizedEmail, source: 'website_v3', business_type: cleanType }])
+    if (error && /business_type/.test(error.message)) {
+      console.warn('[waitlist POST] business_type column missing; run the migration. Saving email only.')
+      ;({ error } = await supabase
+        .from('waitlist')
+        .insert([{ email: sanitizedEmail, source: cleanType ? `website_v3:${cleanType}` : 'website_v3' }]))
+    }
 
     if (error) {
       // The full reason goes to the server log (visible in your terminal, or

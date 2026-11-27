@@ -2,6 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+// What the business sells. Used to pick a balanced founding group across types.
+export const BUSINESS_TYPES = [
+  { value: 'shop', label: 'A shop (fashion, beauty, gadgets)' },
+  { value: 'food', label: 'Food or drinks' },
+  { value: 'digital', label: 'Digital products or courses' },
+  { value: 'provisions', label: 'Provisions or wholesale' },
+  { value: 'services', label: 'Services or bookings' },
+  { value: 'stays', label: 'A hotel, guest house or shortlet' },
+  { value: 'other', label: 'Something else' },
+]
+
 type State = { kind: 'idle' } | { kind: 'sending' } | { kind: 'ok'; text: string } | { kind: 'err'; text: string }
 
 // Posts to /api/waitlist. The API's spam checks need two things from this form:
@@ -9,6 +20,7 @@ type State = { kind: 'idle' } | { kind: 'sending' } | { kind: 'ok'; text: string
 export default function WaitlistForm({ id, buttonLabel = 'Join the beta' }: { id: string; buttonLabel?: string }) {
   const [email, setEmail] = useState('')
   const [company, setCompany] = useState('')
+  const [businessType, setBusinessType] = useState('')
   const [state, setState] = useState<State>({ kind: 'idle' })
   const openedAt = useRef<number>(0)
 
@@ -23,7 +35,7 @@ export default function WaitlistForm({ id, buttonLabel = 'Join the beta' }: { id
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, company, elapsedMs: Date.now() - openedAt.current }),
+        body: JSON.stringify({ email, businessType, company, elapsedMs: Date.now() - openedAt.current }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
@@ -37,6 +49,7 @@ export default function WaitlistForm({ id, buttonLabel = 'Join the beta' }: { id
           : 'You are on the list. We will contact you before the beta opens in March 2027.',
       })
       setEmail('')
+      setBusinessType('')
     } catch {
       setState({ kind: 'err', text: 'We could not reach our server. Check your connection and try again.' })
     }
@@ -57,6 +70,13 @@ export default function WaitlistForm({ id, buttonLabel = 'Join the beta' }: { id
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
+      </div>
+      <div className="form__field form__field--select">
+        <label htmlFor={`${id}-type`} className="skip">What do you sell?</label>
+        <select id={`${id}-type`} value={businessType} onChange={(e) => setBusinessType(e.target.value)} className={businessType ? '' : 'is-empty'}>
+          <option value="">What do you sell?</option>
+          {BUSINESS_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+        </select>
       </div>
       <div className="form__hp" aria-hidden="true">
         <label htmlFor={`${id}-company`}>Company</label>
