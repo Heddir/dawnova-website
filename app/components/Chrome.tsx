@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Logo } from './brand'
 import { SETTINGS, whatsappLink } from '../site-config'
+import MobileMenu from './MobileMenu'
 
 export function Header() {
   return (
@@ -16,6 +17,7 @@ export function Header() {
           <Link className="nav__link" href="/#pricing">Pricing</Link>
           <Link className="nav__link" href="/#faq">FAQ</Link>
           <Link className="btn btn--primary btn--sm" href="/#join">Join the beta</Link>
+          <MobileMenu />
         </nav>
       </div>
     </header>
