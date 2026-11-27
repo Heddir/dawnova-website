@@ -81,7 +81,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'What does it cost?',
-    a: 'The Free plan is free forever. When a buyer pays through Dawnova checkout, Dawnova takes 0.5% of the order, never more than ₦500 an order and never more than ₦7,500 in a month, so Free never costs more than Pro. Pro is ₦7,500 a month and takes no Dawnova fee. Paystack charges its own fee on both plans. Orders you record yourself are never charged.',
+    a: 'The Free plan has no monthly fee, and there will always be a free plan. When a buyer pays through Dawnova checkout, Dawnova takes 0.5% of the order, never more than ₦500 an order and never more than ₦7,500 in a month, so Free never costs more than Pro. Pro is ₦7,500 a month and takes no Dawnova fee. Paystack charges its own fee on both plans. Orders you record yourself are never charged.',
   },
   {
     q: 'What is the Seal?',
@@ -101,7 +101,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'When can I start?',
-    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Founding businesses get Pro free for their first 3 months and keep a founding badge on their Proven profile, in return for telling us honestly what works. After that, they choose Free or Pro like everyone else. Join the list and tell us what you sell.',
+    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Founding businesses get Pro free for the whole beta, until the end of May 2027, and keep a founding badge on their Proven profile, in return for telling us honestly what works. After that, they choose Free or Pro like everyone else. Join the list and tell us what you sell.',
   },
   {
     q: 'What happens to my data?',
@@ -132,7 +132,7 @@ export default function Home() {
               </p>
               <WaitlistForm id="hero" />
               <p className="hero__note">
-                Free forever · 100 founding businesses from March 2027 ·{' '}
+                No monthly fee to start · 100 founding businesses from March 2027 ·{' '}
                 <a href={whatsappLink(WA_JOIN)} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
               </p>
             </div>
@@ -309,7 +309,7 @@ export default function Home() {
           <div className="wrap reveal">
             <div className="beta__head">
               <h2 id="beta-title" className="h2">What you get in March.</h2>
-              <p className="lead">The beta opens with all of this, on every plan. What comes after is listed too, so you know exactly where we are.</p>
+              <p className="lead">The beta opens with all of this. What comes after is listed too, so you know exactly where we are.</p>
             </div>
             <div className="beta">
               <div className="beta__now">
@@ -322,7 +322,7 @@ export default function Home() {
                   <li>Sales for today, this week and this month, hand-recorded orders included</li>
                   <li>Stock that counts down, with low-stock alerts</li>
                   <li>Every customer and what they bought</li>
-                  <li>Discount codes, expenses and profit</li>
+                  <li>Discount codes, plus expenses and profit on Pro</li>
                   <li>Status cards for WhatsApp</li>
                   <li>Menus with pre-order dates, and files sent the moment payment confirms</li>
                   <li>Export everything, any time</li>
@@ -351,14 +351,15 @@ export default function Home() {
               <div className="plans">
                 <div className="plan">
                   <p className="plan__name">Free</p>
-                  <p className="plan__price">₦0 <small>forever</small></p>
+                  <p className="plan__price">₦0 <small>a month</small></p>
                   <p className="plan__fee">0.5% on checkout payments, never more than ₦500 an order, and never more than ₦7,500 a month.</p>
                   <ul>
                     <li>Seal, buyer confirmation, Proven profile</li>
+                    <li>Store page at dawnova.shop/yourname</li>
+                    <li>Up to 100 listings: products, menu items or files</li>
                     <li>Unlimited hand-recorded orders</li>
-                    <li>Stock, customers, discount codes, expenses and profit</li>
-                    <li>Up to 100 listings: products, menu items, files or services</li>
-                    <li>Shop page at dawnova.shop/yourname</li>
+                    <li>Stock alerts, customers, discount codes</li>
+                    <li>Sales reports for the last 90 days; export everything any time</li>
                   </ul>
                 </div>
                 <div className="plan">
@@ -368,8 +369,9 @@ export default function Home() {
                   <ul>
                     <li>Everything in Free</li>
                     <li>Unlimited listings, 3 staff accounts</li>
-                    <li>Your own domain, no Dawnova branding</li>
-                    <li>Full history, best sellers, repeat buyers</li>
+                    <li>Expenses and profit</li>
+                    <li>Full sales history, best sellers, repeat buyers</li>
+                    <li>Your own domain, and no &quot;Powered by Dawnova&quot; on your store</li>
                   </ul>
                 </div>
               </div>
@@ -377,7 +379,7 @@ export default function Home() {
             </div>
             <p className="plans__next">Running several branches or a bigger team? We are planning a Business plan. <a href={whatsappLink('Hello Dawnova, I am interested in the Business plan.')} target="_blank" rel="noopener noreferrer">Tell us what you need</a>.</p>
             <p className="fine">
-              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. The founding 100 get 3 months of Pro free. Prices are reviewed once a year with 60 days&apos; notice; the free plan, free hand-recorded orders and the free Seal will not change.
+              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. The Seal and receipts always carry Dawnova&apos;s name on every plan, because that is what buyers check. The founding 100 get Pro free until the end of May 2027. Prices are reviewed once a year with 60 days&apos; notice. There will always be a free plan, and hand-recorded orders and the Seal stay free.
             </p>
           </div>
         </section>
@@ -421,7 +423,7 @@ export default function Home() {
           <div className="cta">
             <div>
               <h2 id="join-title" className="display">Be one of the founding 100.</h2>
-              <p className="lead">The beta opens in March 2027. Founding businesses get 3 months of Pro free and a founding badge on their Proven profile, in return for honest feedback.</p>
+              <p className="lead">The beta opens in March 2027. Founding businesses get Pro free for the whole beta, until the end of May, and a founding badge on their Proven profile, in return for honest feedback.</p>
             </div>
             <div>
               <WaitlistForm id="join" />
