@@ -21,7 +21,7 @@ Marketing site and beta waitlist for Dawnova: checkout, records and sealed recei
 ## Copy rules
 - Plain, short sentences, the way a Lagos seller talks. No hype words (revolutionary, seamless, unlock, empower, game-changer), no em dashes, no emoji in headings.
 - Audience: every business that sells in chat, never only one niche. Business types and their status (beta vs mid 2027) live in `app/components/BusinessTypes.tsx`.
-- Prices: Free is 0.5% per checkout order capped at ₦500; Pro is ₦5,000 a month with no Dawnova fee. Paystack's own fee is separate and must always be described as going to Paystack.
+- Prices: Free is 0.5% per checkout order, capped at ₦500 an order and ₦5,000 a month; Pro is ₦5,000 a month (₦50,000 a year) with no Dawnova fee; the founding 100 keep Pro at ₦5,000 for life. A Business plan comes later. Paystack's own fee is separate and must always be described as going to Paystack.
 - Every statistic needs a named source on the page.
 - Do not show fake testimonials, fake user counts or fake logos. The waitlist counter only appears after `showCounterAfter` sign-ups.
 - The receipt checker is a demo. Keep the "Example only" note until real checks launch.

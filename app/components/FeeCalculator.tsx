@@ -3,7 +3,7 @@
 import { useId, useState } from 'react'
 
 // Shows what Dawnova itself charges, using the Pricing v2.0 rules:
-// Free = 0.5% per checkout order, capped at ₦500 an order. Pro = ₦5,000 a month, 0%.
+// Free = 0.5% per checkout order, capped at ₦500 an order and ₦5,000 a month. Pro = ₦5,000 a month, 0%.
 // Paystack's own fee is the same on both plans and is shown separately.
 const naira = (n: number) => '₦' + Math.round(n).toLocaleString('en-NG')
 
@@ -19,10 +19,12 @@ export default function FeeCalculator() {
   const avgId = useId()
 
   const volume = orders * avg
-  const free = orders * Math.min(avg * 0.005, 500)
   const pro = 5000
+  // The monthly cap: Free never costs more than Pro.
+  const free = Math.min(orders * Math.min(avg * 0.005, 500), pro)
+  const capped = free === pro
   const paystack = orders * paystackFee(avg)
-  const best = free <= pro ? 'Free' : 'Pro'
+  const best = free < pro ? 'Free' : 'Pro'
 
   return (
     <div className="calc">
@@ -47,10 +49,10 @@ export default function FeeCalculator() {
       <div className="calc__results" aria-live="polite">
         <div className={`calc__plan${best === 'Free' ? ' is-best' : ''}`}>
           <p className="calc__name">Free {best === 'Free' && <span className="calc__tag">Cheaper for you</span>}</p>
-          <p className="calc__cost">{naira(free)}<small> Dawnova fee a month</small></p>
+          <p className="calc__cost">{naira(free)}<small>{capped ? ' a month, the cap. Pro adds more for the same.' : ' Dawnova fee a month'}</small></p>
         </div>
         <div className={`calc__plan${best === 'Pro' ? ' is-best' : ''}`}>
-          <p className="calc__name">Pro {best === 'Pro' && <span className="calc__tag">Cheaper for you</span>}</p>
+          <p className="calc__name">Pro {best === 'Pro' && <span className="calc__tag">{capped ? 'Same price, more tools' : 'Cheaper for you'}</span>}</p>
           <p className="calc__cost">{naira(pro)}<small> a month, no fee</small></p>
         </div>
         <p className="calc__paystack">Paystack&apos;s own fee on either plan: about {naira(paystack)} a month. It goes to Paystack, not Dawnova.</p>

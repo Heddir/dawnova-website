@@ -81,7 +81,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'What does it cost?',
-    a: 'The Free plan is free forever. When a buyer pays through Dawnova checkout, Dawnova takes 0.5% of the order, never more than ₦500. Pro is ₦5,000 a month and takes no Dawnova fee. Paystack charges its own fee on both plans. Orders you record yourself are never charged.',
+    a: 'The Free plan is free forever. When a buyer pays through Dawnova checkout, Dawnova takes 0.5% of the order, never more than ₦500 an order and never more than ₦5,000 in a month, so Free never costs more than Pro. Pro is ₦5,000 a month and takes no Dawnova fee. Paystack charges its own fee on both plans. Orders you record yourself are never charged.',
   },
   {
     q: 'What is the Seal?',
@@ -328,10 +328,11 @@ export default function Home() {
                 <div className="plan">
                   <p className="plan__name">Free</p>
                   <p className="plan__price">₦0 <small>forever</small></p>
-                  <p className="plan__fee">0.5% on checkout payments, never more than ₦500 an order.</p>
+                  <p className="plan__fee">0.5% on checkout payments, never more than ₦500 an order, and never more than ₦5,000 a month.</p>
                   <ul>
                     <li>Seal, buyer confirmation, Proven profile</li>
                     <li>Unlimited hand-recorded orders</li>
+                    <li>Invoices, receipts, expenses and profit</li>
                     <li>Up to 50 listings: products, menu items, rooms or services</li>
                     <li>Shop page at dawnova.shop/yourname</li>
                   </ul>
@@ -339,7 +340,7 @@ export default function Home() {
                 <div className="plan">
                   <p className="plan__name">Pro</p>
                   <p className="plan__price">₦5,000 <small>a month</small></p>
-                  <p className="plan__fee">No Dawnova fee. Or ₦50,000 a year.</p>
+                  <p className="plan__fee">No Dawnova fee. Or ₦50,000 a year. Billed monthly, cancel any time.</p>
                   <ul>
                     <li>Everything in Free</li>
                     <li>Unlimited listings, 3 staff accounts</li>
@@ -351,7 +352,7 @@ export default function Home() {
               <FeeCalculator />
             </div>
             <p className="fine">
-              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. Prices may change after the beta. The free plan, free hand-recorded orders and the free Seal will not.
+              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. On Free, your Dawnova fees stop at ₦5,000 a month, so you never pay more than Pro. The founding 100 keep Pro at ₦5,000 for life. Prices are reviewed once a year with 60 days&apos; notice; the free plan, free hand-recorded orders and the free Seal will not change.
             </p>
           </div>
         </section>
