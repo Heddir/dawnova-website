@@ -18,10 +18,10 @@ export default function Privacy() {
         <p>Dawnova Technologies, a Nigerian company founded by Habeeb Ayodeji Sina-Omigbule, controls the information collected through this website, under the Nigeria Data Protection Act 2023.</p>
 
         <h2>What we collect</h2>
-        <p>Only the email address you type into the beta form and the date you sent it. If you message us on WhatsApp, we also see your WhatsApp number and what you write. We use no advertising cookies and we do not follow you across other websites. We count visits with Vercel Analytics, which uses no cookies and does not identify you.</p>
+        <p>Only the email address you type into the beta form, the kind of business you pick, and the date you sent it. If you message us on WhatsApp, we also see your WhatsApp number and what you write. We use no advertising cookies and we do not follow you across other websites. We count visits with Vercel Analytics, which uses no cookies and does not identify you.</p>
 
         <h2>Why we hold it</h2>
-        <p>You give us your email so we can tell you when the Dawnova beta opens. Your consent is the only reason we hold it, and you can withdraw it at any time.</p>
+        <p>You give us your email so we can tell you when the Dawnova beta opens. We use the kind of business you pick to choose the founding 100 fairly across shops, food, digital and provisions. Your consent is the only reason we hold it, and you can withdraw it at any time.</p>
 
         <h2>Where it is kept</h2>
         <p>In our waitlist database, hosted by Supabase. We never sell or rent it, and we do not share it with anyone for their own marketing.</p>

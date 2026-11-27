@@ -101,7 +101,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'When can I start?',
-    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Founding businesses get Pro free for the whole beta, until the end of May 2027, and keep a founding badge on their Proven profile, in return for telling us honestly what works. After that, they choose Free or Pro like everyone else. Join the list and tell us what you sell.',
+    a: 'The beta opens to 100 founding businesses in March 2027, spread across shops, food, digital and provisions, then opens to everyone on the list in waves. Founding businesses get Pro free for the whole beta, until the end of May 2027, and keep a founding badge on their Proven profile, in return for telling us honestly what works. After that, they choose Free or Pro like everyone else. Join the list and tell us what you sell.',
   },
   {
     q: 'What happens to my data?',
