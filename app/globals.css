@@ -600,3 +600,8 @@ p { margin: 0; }
   .beta__list { grid-template-columns: 1fr; }
 }
 .pricing { align-items: start; }
+/* Final QA: readable small text and finger-sized tap targets (44px) */
+.msg__time, .linkcard__site, .calc__tag { font-size: 12px; }
+.kinds__tab { min-height: 44px; }
+.checker__try { min-height: 44px; display: inline-flex; align-items: center; }
+@media (min-width: 901px) and (max-width: 1180px) { .phone { max-width: 360px; } .hero__grid { gap: 40px; } }
