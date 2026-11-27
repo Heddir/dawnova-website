@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react'
 
-// The hero's moving word: "Every sale / order / plate / booking / download, proven."
+// The hero's moving word: "Every sale / order / plate / download / delivery, proven."
+// Only words the beta can honestly deliver (no "booking" until bookings ship).
 // It shows that Dawnova is for every kind of business, in the headline itself.
 // Screen readers get the plain sentence once (see page.tsx); this part is hidden from them.
 // With reduced motion, or before JavaScript runs, it simply reads "sale,".
-const WORDS = ['sale', 'order', 'plate', 'booking', 'download', 'delivery']
+const WORDS = ['sale', 'order', 'plate', 'download', 'delivery']
 const HOLD_MS = 2200
 
 export default function RotatingWord() {

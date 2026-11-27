@@ -140,13 +140,13 @@ export default function BusinessTypes() {
 
       <div className="kinds__panel" role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${k.key}`} key={k.key}>
         <div className="kinds__copy">
-          <p className={`kinds__when ${k.when === 'beta' ? 'is-beta' : ''}`}>{k.when === 'beta' ? 'In the beta, March 2027' : 'Coming mid 2027'}</p>
+          <p className={`kinds__when ${k.when === 'beta' ? 'is-beta' : ''}`}>{k.when === 'beta' ? 'Can join the beta' : 'Coming later'}</p>
           <h3>{k.title}</h3>
           <p className="kinds__line">{k.line}</p>
           <ul className="checks">
             {k.tools.map((t) => <li key={t}>{t}</li>)}
           </ul>
-          <p className="kinds__shared">Every type gets its own store page at dawnova.shop/yourname, plus checkout, the Seal, buyer confirmation, a Proven profile and sales that add up.</p>
+          <p className="kinds__shared">Every type gets its own store page at dawnova.shop/yourname, plus checkout, the Seal, buyer confirmation, a Proven profile and sales that add up. The tools for each type arrive in stages through 2027.</p>
         </div>
         <figure className="kinds__media">
           <div className="store">

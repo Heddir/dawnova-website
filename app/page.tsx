@@ -92,20 +92,16 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: 'No. Order links, receipts and order updates open in any phone browser. Your buyer pays by transfer, card or USSD.',
   },
   {
-    q: 'I already use a payment link or another store app. Can I still use Dawnova?',
-    a: 'Yes. You can record any order in Dawnova in a few seconds, however it was paid, so all your sales are in one place. Only payments made through Dawnova checkout get a Seal and count toward your Proven profile.',
-  },
-  {
-    q: 'How is Dawnova different from Bumpa or a payment link?',
-    a: 'Bumpa and other store apps are good at running a shop, and a payment link takes money. Dawnova does the everyday parts too (store page, orders, invoices, stock, profit), and adds what they do not: a receipt your buyer can check, buyer confirmation, and a public record of your real sales. It is free to start, Pro is ₦7,500 a month billed monthly, and it works for menus, files and bookings as well as products.',
+    q: 'How is this different from Bumpa or a payment link?',
+    a: 'Store apps like Bumpa are good at running a shop, and a payment link takes money. Dawnova does the everyday parts too (store page, orders, stock, customers, sales totals) and adds what they do not: a receipt your buyer can check, buyer confirmation, and a public record of your real sales. It is free to start, Pro is ₦7,500 a month billed monthly, and it handles menus and files as well as products. Already using another tool? Record any order in Dawnova in seconds, however it was paid; only payments through Dawnova checkout get a Seal.',
   },
   {
     q: 'Can my kind of business use Dawnova?',
-    a: 'If you take orders in chat and get paid by transfer, card or USSD, yes. Shops, food sellers, digital creators and provision stores are in the beta. Bookings for services, hotels and shortlets follow in mid 2027.',
+    a: 'If you take orders in chat and get paid by transfer, card or USSD, yes. Shops, food sellers, digital creators and provision stores can join the beta. Bookings for services, hotels and shortlets come later.',
   },
   {
     q: 'When can I start?',
-    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Founding businesses get Pro free for their first 3 months, then pay ₦5,000 a month instead of ₦7,500 until March 2029, in return for telling us honestly what works. Join the list and tell us what you sell.',
+    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Founding businesses get Pro free for their first 3 months, then pay ₦5,000 a month instead of ₦7,500 until March 2029, and keep a founding badge, in return for telling us honestly what works. Join the list and tell us what you sell.',
   },
   {
     q: 'What happens to my data?',
@@ -132,7 +128,7 @@ export default function Home() {
                 <span aria-hidden="true" className="hero__stack">Every<br /><RotatingWord /><br />proven.</span>
               </h1>
               <p className="hero__lead">
-                Checkout links, a sales record and sealed receipts for shops, kitchens, guest houses, creators and provision stores. Your buyer pays, the bank confirms it, and they get a receipt anyone can check.
+                Checkout links, a sales record and sealed receipts for shops, kitchens, creators and provision stores. Your buyer pays, the bank confirms it, and they get a receipt anyone can check.
               </p>
               <WaitlistForm id="hero" />
               <p className="hero__note">
@@ -143,7 +139,7 @@ export default function Home() {
             <ChatMock />
           </div>
           <div className="wrap rails" aria-label="How buyers pay">
-            <span>Bank transfer</span><span>Card</span><span>USSD</span><span>Payments by Paystack</span><span>Settles to your own bank, next working day</span>
+            <span>Bank transfer</span><span>Card</span><span>USSD</span><span>Payments by Paystack</span><span>Settles to your own bank account</span>
           </div>
         </section>
 
@@ -208,7 +204,7 @@ export default function Home() {
                   <span className="screen__btn">Pay ₦35,500</span>
                 </div>
                 <h3><span className="num">1</span> Send an order link</h3>
-                <p>Add your products once. When a buyer asks, send a link in the chat with the items, the price and delivery.</p>
+                <p>Add what you sell once. When a buyer asks, send a link in the chat with the items, the price and delivery.</p>
               </li>
               <li className="flow__step">
                 <div className="screen">
@@ -264,7 +260,6 @@ export default function Home() {
                 <li><span><b>Check the address</b> says dawnova.shop. Nowhere else.</span></li>
                 <li><span><b>See what the bank confirmed.</b> A faked picture has no record behind it.</span></li>
               </ol>
-              <p className="seal__next">Later in 2027: signed Seals that can be checked even without internet.</p>
             </div>
             <ReceiptChecker />
           </div>
@@ -316,20 +311,18 @@ export default function Home() {
             <dl className="tools__list">
               <div><dt>Sales that add up</dt><dd>Paid and hand-recorded orders in one place, with today, this week and this month counted for you. Export it all any time.</dd></div>
               <div><dt>Status cards</dt><dd>Turn a product into a WhatsApp Status image with its price and link in one tap.</dd></div>
-              <div><dt>One link for everything</dt><dd>Your shop, menu, files or booking page at one address buyers can order from.</dd></div>
-              <div><dt>Invoices and receipts</dt><dd>Send a proper invoice before payment and a sealed receipt after, with your name and logo.</dd></div>
-              <div><dt>Expenses and profit</dt><dd>Log what you spend, and see what you actually made, not just what came in.</dd></div>
-              <div><dt>Stock and discounts</dt><dd>Low-stock alerts, discount codes and a list of every customer and what they bought.</dd></div>
-              <div><dt>Help from a person</dt><dd>Questions answered on WhatsApp between 9am and 9pm.</dd></div>
+              <div><dt>One link for everything</dt><dd>Your shop, menu or files at one address buyers can order from.</dd></div>
+              <div><dt>Stock and customers</dt><dd>Stock counts itself down as you sell, and every customer and what they bought is in one list.</dd></div>
             </dl>
+            <p className="tools__next">Coming during 2027, on every plan: invoices, expenses and profit, discount codes, and bookings for services and stays.</p>
           </div>
         </section>
 
         {/* Pricing */}
         <section className="section" id="pricing" aria-labelledby="pricing-title">
           <div className="wrap">
-            <h2 id="pricing-title" className="h2">Free to start. We earn only when you get paid.</h2>
-            <p className="lead">Orders you record yourself are never charged. The Seal, buyer confirmation, your Proven profile and exporting all your records are free on every plan.</p>
+            <h2 id="pricing-title" className="h2">Start free. Upgrade only when it pays.</h2>
+            <p className="lead">Free has no monthly bill: Dawnova takes a small fee only when a buyer pays through checkout, and Free never costs more than Pro. The Seal, buyer confirmation, your Proven profile and exporting your records are free on every plan.</p>
             <div className="pricing">
               <div className="plans">
                 <div className="plan">
@@ -339,7 +332,7 @@ export default function Home() {
                   <ul>
                     <li>Seal, buyer confirmation, Proven profile</li>
                     <li>Unlimited hand-recorded orders</li>
-                    <li>Invoices, receipts, expenses and profit</li>
+                    <li>Receipts, stock counts and a customer list</li>
                     <li>Up to 100 listings: products, menu items, files or services</li>
                     <li>Shop page at dawnova.shop/yourname</li>
                   </ul>
@@ -358,9 +351,9 @@ export default function Home() {
               </div>
               <FeeCalculator />
             </div>
-            <p className="plans__next">Running several branches or a team of ten? A Business plan is coming in 2027. <a href={whatsappLink('Hello Dawnova, I am interested in the Business plan.')} target="_blank" rel="noopener noreferrer">Tell us what you need</a>.</p>
+            <p className="plans__next">Running several branches or a bigger team? We are planning a Business plan. <a href={whatsappLink('Hello Dawnova, I am interested in the Business plan.')} target="_blank" rel="noopener noreferrer">Tell us what you need</a>.</p>
             <p className="fine">
-              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. On Free, your Dawnova fees stop at ₦7,500 a month, so you never pay more than Pro. The founding 100 get 3 months of Pro free, then pay ₦5,000 a month until March 2029. Prices are reviewed once a year with 60 days&apos; notice; the free plan, free hand-recorded orders and the free Seal will not change.
+              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. Founding businesses pay less; see the offer below. Prices are reviewed once a year with 60 days&apos; notice; the free plan, free hand-recorded orders and the free Seal will not change.
             </p>
           </div>
         </section>
@@ -379,7 +372,6 @@ export default function Home() {
                 <li>Dawnova never holds your money. Paystack settles it straight to your bank.</li>
                 <li>You can download or delete all your records, any time.</li>
                 <li>A real person answers on WhatsApp, 9am to 9pm.</li>
-                <li>Our CAC registration number goes here as soon as it is issued.</li>
               </ul>
             </div>
           </div>
@@ -405,7 +397,7 @@ export default function Home() {
           <div className="cta">
             <div>
               <h2 id="join-title" className="display">Be one of the founding 100.</h2>
-              <p className="lead">The beta opens in March 2027 with 20 businesses of each kind. Founding businesses get 3 months of Pro free, then pay ₦5,000 a month instead of ₦7,500 until March 2029, and wear a founding badge on their Proven profile. Join the list and tell us what you sell.</p>
+              <p className="lead">The beta opens in March 2027. Founding businesses get 3 months of Pro free and a lower price after that.</p>
             </div>
             <div>
               <WaitlistForm id="join" />
