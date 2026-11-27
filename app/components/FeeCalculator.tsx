@@ -3,7 +3,7 @@
 import { useId, useState } from 'react'
 
 // Shows what Dawnova itself charges, using the Pricing v2.0 rules:
-// Free = 0.5% per checkout order, capped at ₦500 an order and ₦5,000 a month. Pro = ₦5,000 a month, 0%.
+// Free = 0.5% per checkout order, capped at ₦500 an order and ₦7,500 a month. Pro = ₦7,500 a month, 0%.
 // Paystack's own fee is the same on both plans and is shown separately.
 const naira = (n: number) => '₦' + Math.round(n).toLocaleString('en-NG')
 
@@ -19,7 +19,7 @@ export default function FeeCalculator() {
   const avgId = useId()
 
   const volume = orders * avg
-  const pro = 5000
+  const pro = 7500
   // The monthly cap: Free never costs more than Pro.
   const free = Math.min(orders * Math.min(avg * 0.005, 500), pro)
   const capped = free === pro

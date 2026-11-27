@@ -5,7 +5,7 @@ import './globals.css'
 
 const TITLE = 'Dawnova: every sale, proven'
 const DESCRIPTION =
-  'A free sales record and checkout for Nigerian sellers on WhatsApp and Instagram. Every paid order gets a sealed receipt your buyer can check. Beta opens to the first 50 sellers in March 2027.'
+  'Checkout, records and sealed receipts for any Nigerian business that sells in chat: shops, food, digital, provisions and services. Every paid order gets a receipt anyone can check. Free to start; 100 founding businesses from March 2027.'
 
 export const metadata: Metadata = {
   title: { default: TITLE, template: '%s · Dawnova' },

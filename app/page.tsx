@@ -81,7 +81,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'What does it cost?',
-    a: 'The Free plan is free forever. When a buyer pays through Dawnova checkout, Dawnova takes 0.5% of the order, never more than ₦500 an order and never more than ₦5,000 in a month, so Free never costs more than Pro. Pro is ₦5,000 a month and takes no Dawnova fee. Paystack charges its own fee on both plans. Orders you record yourself are never charged.',
+    a: 'The Free plan is free forever. When a buyer pays through Dawnova checkout, Dawnova takes 0.5% of the order, never more than ₦500 an order and never more than ₦7,500 in a month, so Free never costs more than Pro. Pro is ₦7,500 a month and takes no Dawnova fee. Paystack charges its own fee on both plans. Orders you record yourself are never charged.',
   },
   {
     q: 'What is the Seal?',
@@ -96,12 +96,16 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: 'Yes. You can record any order in Dawnova in a few seconds, however it was paid, so all your sales are in one place. Only payments made through Dawnova checkout get a Seal and count toward your Proven profile.',
   },
   {
+    q: 'How is Dawnova different from Bumpa or a payment link?',
+    a: 'Bumpa and other store apps are good at running a shop, and a payment link takes money. Dawnova does the everyday parts too (store page, orders, invoices, stock, profit), and adds what they do not: a receipt your buyer can check, buyer confirmation, and a public record of your real sales. It is free to start, Pro is ₦7,500 a month billed monthly, and it works for menus, files and bookings as well as products.',
+  },
+  {
     q: 'Can my kind of business use Dawnova?',
     a: 'If you take orders in chat and get paid by transfer, card or USSD, yes. Shops, food sellers, digital creators and provision stores are in the beta. Bookings for services, hotels and shortlets follow in mid 2027.',
   },
   {
     q: 'When can I start?',
-    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Join the list and tell us what you sell.',
+    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Founding businesses get Pro free for their first 3 months, then pay ₦5,000 a month instead of ₦7,500 until March 2029, in return for telling us honestly what works. Join the list and tell us what you sell.',
   },
   {
     q: 'What happens to my data?',
@@ -313,6 +317,9 @@ export default function Home() {
               <div><dt>Sales that add up</dt><dd>Paid and hand-recorded orders in one place, with today, this week and this month counted for you. Export it all any time.</dd></div>
               <div><dt>Status cards</dt><dd>Turn a product into a WhatsApp Status image with its price and link in one tap.</dd></div>
               <div><dt>One link for everything</dt><dd>Your shop, menu, files or booking page at one address buyers can order from.</dd></div>
+              <div><dt>Invoices and receipts</dt><dd>Send a proper invoice before payment and a sealed receipt after, with your name and logo.</dd></div>
+              <div><dt>Expenses and profit</dt><dd>Log what you spend, and see what you actually made, not just what came in.</dd></div>
+              <div><dt>Stock and discounts</dt><dd>Low-stock alerts, discount codes and a list of every customer and what they bought.</dd></div>
               <div><dt>Help from a person</dt><dd>Questions answered on WhatsApp between 9am and 9pm.</dd></div>
             </dl>
           </div>
@@ -322,25 +329,25 @@ export default function Home() {
         <section className="section" id="pricing" aria-labelledby="pricing-title">
           <div className="wrap">
             <h2 id="pricing-title" className="h2">Free to start. We earn only when you get paid.</h2>
-            <p className="lead">Orders you record yourself are never charged. The Seal, buyer confirmation and your Proven profile are free on every plan.</p>
+            <p className="lead">Orders you record yourself are never charged. The Seal, buyer confirmation, your Proven profile and exporting all your records are free on every plan.</p>
             <div className="pricing">
               <div className="plans">
                 <div className="plan">
                   <p className="plan__name">Free</p>
                   <p className="plan__price">₦0 <small>forever</small></p>
-                  <p className="plan__fee">0.5% on checkout payments, never more than ₦500 an order, and never more than ₦5,000 a month.</p>
+                  <p className="plan__fee">0.5% on checkout payments, never more than ₦500 an order, and never more than ₦7,500 a month.</p>
                   <ul>
                     <li>Seal, buyer confirmation, Proven profile</li>
                     <li>Unlimited hand-recorded orders</li>
                     <li>Invoices, receipts, expenses and profit</li>
-                    <li>Up to 50 listings: products, menu items, rooms or services</li>
+                    <li>Up to 100 listings: products, menu items, files or services</li>
                     <li>Shop page at dawnova.shop/yourname</li>
                   </ul>
                 </div>
                 <div className="plan">
                   <p className="plan__name">Pro</p>
-                  <p className="plan__price">₦5,000 <small>a month</small></p>
-                  <p className="plan__fee">No Dawnova fee. Or ₦50,000 a year. Billed monthly, cancel any time.</p>
+                  <p className="plan__price">₦7,500 <small>a month</small></p>
+                  <p className="plan__fee">No Dawnova fee. Or ₦75,000 a year. Billed monthly, cancel any time.</p>
                   <ul>
                     <li>Everything in Free</li>
                     <li>Unlimited listings, 3 staff accounts</li>
@@ -351,22 +358,29 @@ export default function Home() {
               </div>
               <FeeCalculator />
             </div>
+            <p className="plans__next">Running several branches or a team of ten? A Business plan is coming in 2027. <a href={whatsappLink('Hello Dawnova, I am interested in the Business plan.')} target="_blank" rel="noopener noreferrer">Tell us what you need</a>.</p>
             <p className="fine">
-              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. On Free, your Dawnova fees stop at ₦5,000 a month, so you never pay more than Pro. The founding 100 keep Pro at ₦5,000 for life. Prices are reviewed once a year with 60 days&apos; notice; the free plan, free hand-recorded orders and the free Seal will not change.
+              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. On Free, your Dawnova fees stop at ₦7,500 a month, so you never pay more than Pro. The founding 100 get 3 months of Pro free, then pay ₦5,000 a month until March 2029. Prices are reviewed once a year with 60 days&apos; notice; the free plan, free hand-recorded orders and the free Seal will not change.
             </p>
           </div>
         </section>
 
-        {/* Founder */}
+        {/* Who is behind Dawnova */}
         <section className="section section--sunken" aria-labelledby="founder-title">
-          <div className="wrap founder">
+          <div className="wrap founder reveal">
             <Image src="/habeeb.png" alt="Habeeb Ayodeji Sina-Omigbule" width={180} height={180} />
             <div>
-              <h2 id="founder-title" className="h2">Built in Nigeria, for how Nigerians sell.</h2>
+              <h2 id="founder-title" className="h2">Who is behind Dawnova.</h2>
               <blockquote>
                 &quot;Honest sellers lose buyers because they can&apos;t prove they&apos;re honest. Dawnova gives every sale a receipt that can be checked, so the good ones finally stand out.&quot;
               </blockquote>
               <p className="founder__cite">Habeeb Ayodeji Sina-Omigbule, Founder and CEO</p>
+              <ul className="checks founder__facts">
+                <li>Dawnova never holds your money. Paystack settles it straight to your bank.</li>
+                <li>You can download or delete all your records, any time.</li>
+                <li>A real person answers on WhatsApp, 9am to 9pm.</li>
+                <li>Our CAC registration number goes here as soon as it is issued.</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -391,7 +405,7 @@ export default function Home() {
           <div className="cta">
             <div>
               <h2 id="join-title" className="display">Be one of the founding 100.</h2>
-              <p className="lead">The beta opens in March 2027 with 20 businesses of each kind. Founding businesses keep a badge on their Proven profile for good. Join the list and tell us what you sell.</p>
+              <p className="lead">The beta opens in March 2027 with 20 businesses of each kind. Founding businesses get 3 months of Pro free, then pay ₦5,000 a month instead of ₦7,500 until March 2029, and wear a founding badge on their Proven profile. Join the list and tell us what you sell.</p>
             </div>
             <div>
               <WaitlistForm id="join" />

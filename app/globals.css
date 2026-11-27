@@ -561,3 +561,5 @@ p { margin: 0; }
 .store__meta { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13px; color: var(--ink-muted); }
 .store__body { padding: 16px 20px 20px; }
 .store__body .screen__line { font-size: 15px; }
+.plans__next { margin-top: 20px; font-size: 15px; color: var(--ink); }
+.founder__facts { margin-top: 22px; }
