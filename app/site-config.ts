@@ -1,20 +1,34 @@
 // ══════════════════════════════════════════════════════════════════════════
-//  SITE ADDRESS — ONE PLACE, USED EVERYWHERE
+//  SITE SETTINGS: ONE PLACE, USED EVERYWHERE
 //
-//  Three files need to know your website's real address: layout.tsx (for the
-//  link preview people see when they share you on WhatsApp/X/LinkedIn),
-//  sitemap.ts and robots.ts (for Google). They all read it from here, so you
-//  only ever change it once.
+//  SITE_URL is used for link previews (WhatsApp, X, LinkedIn), the sitemap and
+//  robots.txt. Keep it on the vercel.app address until the domain is bought.
+//  When dawnova.app is bought and pointed at Vercel, change it to
+//  'https://dawnova.app', then redeploy.
 //
-//  ⚠️ WHEN YOU BUY dawnova.tech, DO THIS:
-//     1. Point the domain at Vercel (Vercel → your project → Settings → Domains)
-//     2. Come back to this file and change the line below to:
-//            export const SITE_URL = 'https://dawnova.tech'
-//     3. Save, commit, push. Everything else updates by itself.
-//
-//  Until then it MUST stay as the vercel.app address. Telling Google your site
-//  lives at dawnova.tech while that domain doesn't exist actively harms your
-//  search ranking, because every link you publish points at nothing.
+//  Anything left as '' is hidden on the site, so a dead link or a mailbox that
+//  doesn't exist yet can never go live by accident.
 // ══════════════════════════════════════════════════════════════════════════
 
 export const SITE_URL = 'https://dawnova-website.vercel.app'
+
+export const SETTINGS = {
+  // WhatsApp number in international format, digits only (no +, no spaces).
+  whatsappNumber: '2349158525876',
+
+  // Email shows only once a real mailbox exists on a domain we own.
+  // Leave '' until then; visitors are offered WhatsApp instead.
+  contactEmail: '',
+
+  socials: {
+    x: 'https://x.com/dawnovatech',
+    instagram: 'https://instagram.com/dawnovatech',
+    linkedin: '',
+  },
+
+  // The waitlist counter appears once this many people have joined.
+  showCounterAfter: 25,
+}
+
+export const whatsappLink = (text?: string) =>
+  `https://wa.me/${SETTINGS.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`

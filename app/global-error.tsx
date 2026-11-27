@@ -1,63 +1,16 @@
 'use client'
 
-export default function GlobalError({
-  reset,
-}: {
-  error: Error & { digest?: string }
-  reset: () => void
-}) {
+// Shown only if the whole app crashes. It cannot rely on globals.css, so the
+// brand colours are written in directly.
+export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <html lang="en">
-      <body style={{
-        minHeight: '100vh',
-        background: '#0A0E1F',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        textAlign: 'center',
-        padding: '24px',
-        fontFamily: "'Inter', sans-serif",
-        color: '#F5F3ED',
-        margin: 0,
-      }}>
-        <div style={{
-          fontFamily: "'Space Grotesk', sans-serif",
-          fontWeight: 700,
-          fontSize: 'clamp(1.6rem, 4vw, 2.4rem)',
-          marginBottom: 12,
-          background: 'linear-gradient(135deg, #FDBA74, #FB7185, #C084FC)',
-          WebkitBackgroundClip: 'text',
-          backgroundClip: 'text',
-          color: 'transparent',
-        }}>Something went wrong.</div>
-
-        <p style={{
-          color: '#8A90B5',
-          fontSize: '.95rem',
-          lineHeight: 1.65,
-          maxWidth: 380,
-          marginBottom: 36,
-        }}>
-          An unexpected error occurred. Our team has been notified. Please try again.
-        </p>
-
-        <button
-          onClick={reset}
-          style={{
-            background: 'linear-gradient(135deg, #FDBA74, #FB7185, #C084FC)',
-            border: 'none',
-            color: '#fff',
-            padding: '13px 30px',
-            borderRadius: 10,
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontWeight: 600,
-            fontSize: '.9rem',
-            cursor: 'pointer',
-          }}
-        >
-          Try Again
-        </button>
+    <html lang="en-NG">
+      <body style={{ minHeight: '100vh', margin: 0, display: 'grid', placeItems: 'center', background: '#FBF7F0', color: '#0E1726', fontFamily: 'system-ui, sans-serif', textAlign: 'center', padding: 24 }}>
+        <div>
+          <h1 style={{ fontSize: 28, margin: 0 }}>Something went wrong.</h1>
+          <p style={{ color: '#5C628A', margin: '12px 0 24px' }}>Please try again. If it keeps happening, message us on WhatsApp.</p>
+          <button onClick={() => reset()} style={{ height: 48, padding: '0 22px', borderRadius: 10, border: 0, background: '#0E1726', color: '#FBF7F0', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}>Try again</button>
+        </div>
       </body>
     </html>
   )

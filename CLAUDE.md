@@ -1,1 +1,36 @@
 @AGENTS.md
+
+# Dawnova website
+
+Marketing site and beta waitlist for Dawnova, the WhatsApp seller tool whose Seal proves a payment happened. Tagline: "Every sale, proven."
+
+## Stack
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript. Read `node_modules/next/dist/docs/` before writing Next code (see AGENTS.md).
+- Plain CSS in `app/globals.css`. Tailwind is installed but not used. Keep it that way unless the whole file moves over.
+- Fonts are self-hosted in `public/fonts` (Outfit for headings, Inter for text, including the latin-ext file because it carries the ₦ sign). Do not add Google Fonts links.
+- Waitlist: `app/api/waitlist/route.ts` writes to Supabase. Needs `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` and in Vercel.
+- Site settings (WhatsApp number, email, socials, site URL) live in `app/site-config.ts`. Change them there, nowhere else.
+
+## Brand rules (locked, do not redesign)
+- Mark: the Daybreak. One Nova Red sun cut by a horizon that steps up once. Use `Mark` / `Logo` from `app/components/brand.tsx` or files in `public/brand`. Never redraw, recolour, stretch or add effects.
+- Wordmark "dawnova" in Outfit 600, lowercase, the n in Nova Red. "Technologies" never goes in the logo.
+- Colours: Daylight #FBF7F0 (page), Ink #0E1726 (text), Nova Red #F2415A (brand, primary buttons), Deep Nova #C21E3F (hover, red text on light), Dawn Gold #F5A524 (small highlights only), Proof Green #17803F (verified/paid states only).
+- Proof Green means "confirmed". Do not use it for decoration.
+- The tear-line perforation is a supporting pattern (dividers, receipt edges). Use it sparingly.
+
+## Copy rules
+- Plain, short sentences, the way a Lagos seller talks. No hype words (revolutionary, seamless, unlock, empower, game-changer), no em dashes, no emoji in headings.
+- Prices: Free is 0.5% per checkout order capped at ₦500; Pro is ₦5,000 a month with no Dawnova fee. Paystack's own fee is separate and must always be described as going to Paystack.
+- Every statistic needs a named source on the page.
+- Do not show fake testimonials, fake user counts or fake logos. The waitlist counter only appears after `showCounterAfter` sign-ups.
+- The receipt checker is a demo. Keep the "Example only" note until real checks launch.
+
+## Don'ts
+- No stock illustrations, gradient blobs, glassmorphism or three-identical-card feature grids.
+- No new dependencies without a reason written in the PR.
+- Keep phone width working: grids use `minmax(0,1fr)`; test at 375px and in dark mode before shipping.
+- Respect `prefers-reduced-motion` for every animation.
+
+## Commands
+- `npm install`, then `npm run dev` (http://localhost:3000)
+- `npm run build` must pass before pushing.

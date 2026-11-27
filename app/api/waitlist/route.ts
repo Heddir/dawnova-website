@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
       .insert([
         {
           email: sanitizedEmail,
-          source: 'landing_page',
+          source: 'website_v2',
         },
       ])
 
