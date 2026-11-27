@@ -10,9 +10,9 @@ export function Header() {
           <Logo height={30} />
         </Link>
         <nav className="nav" aria-label="Main">
-          <Link className="nav__link" href="/#for">Who it&apos;s for</Link>
           <Link className="nav__link" href="/#how">How it works</Link>
           <Link className="nav__link" href="/#seal">The Seal</Link>
+          <Link className="nav__link" href="/#for">Who it&apos;s for</Link>
           <Link className="nav__link" href="/#pricing">Pricing</Link>
           <Link className="nav__link" href="/#faq">FAQ</Link>
           <Link className="btn btn--primary btn--sm" href="/#join">Join the beta</Link>

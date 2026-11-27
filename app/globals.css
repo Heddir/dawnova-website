@@ -577,3 +577,25 @@ p { margin: 0; }
   .hero__lead { font-size: 17px; margin-top: 14px; }
   .hero__kicker { margin-bottom: 16px; }
 }
+
+/* What you get in March: ready vs next */
+.beta__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.beta__head .lead { margin-top: 0; }
+.beta { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 24px; margin-top: 40px; align-items: start; }
+.beta__now, .beta__next { border-radius: var(--radius-lg, 20px); padding: 28px; }
+.beta__now { background: var(--surface-raised); border: 1px solid var(--line); box-shadow: var(--shadow-raised); }
+.beta__next { border: 1px dashed var(--line-strong); }
+.beta__label { display: flex; align-items: center; gap: 10px; font: 600 15px var(--font-display); color: var(--ink); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot--now { background: var(--proof); }
+.dot--next { background: transparent; border: 2px solid var(--gold, #F5A524); }
+.beta__list { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; row-gap: 12px; }
+.beta__list li { margin: 0; }
+.beta__later { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 14px; }
+.beta__later li { position: relative; padding-left: 26px; color: var(--ink); opacity: .85; line-height: 1.5; }
+.beta__later li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-strong); }
+@media (max-width: 900px) {
+  .beta__head { grid-template-columns: 1fr; gap: 12px; }
+  .beta { grid-template-columns: 1fr; }
+  .beta__list { grid-template-columns: 1fr; }
+}

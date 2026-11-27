@@ -21,9 +21,10 @@ Marketing site and beta waitlist for Dawnova: checkout, records and sealed recei
 ## Copy rules
 - Plain, short sentences, the way a Lagos seller talks. No hype words (revolutionary, seamless, unlock, empower, game-changer), no em dashes, no emoji in headings.
 - Audience: every business that sells in chat, never only one niche. Business types and their status (beta vs mid 2027) live in `app/components/BusinessTypes.tsx`.
-- Prices: Free is 0.5% per checkout order, capped at ₦500 an order and ₦7,500 a month; Pro is ₦7,500 a month (₦75,000 a year) with no Dawnova fee; the founding 100 get 3 months of Pro free, then ₦5,000 a month until March 2029 (never "for life"). A Business plan (about ₦20,000) comes later. Paystack's own fee is separate and must always be described as going to Paystack.
+- Prices: Free is 0.5% per checkout order, capped at ₦500 an order and ₦7,500 a month; Pro is ₦7,500 a month (₦75,000 a year) with no Dawnova fee; the founding 100 get 3 months of Pro free and a founding badge, then choose Free or Pro (no long-running discounts, never "for life"). A Business plan (about ₦20,000) comes later. Paystack's own fee is separate and must always be described as going to Paystack.
 - Every statistic needs a named source on the page.
 - Do not show fake testimonials, fake user counts or fake logos. The waitlist counter only appears after `showCounterAfter` sign-ups.
+- The "What you get in March" section lists only what the March 2027 beta ships; move items from "Next" to "Ready" only when built.
 - Add the CAC registration number to the "Who is behind Dawnova" facts only once it is issued; never a placeholder.
 - The receipt checker is a demo. Keep the "Example only" note until real checks launch.
 

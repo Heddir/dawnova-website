@@ -93,7 +93,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'How is this different from Bumpa or a payment link?',
-    a: 'Store apps like Bumpa are good at running a shop, and a payment link takes money. Dawnova does the everyday parts too (store page, orders, stock, customers, sales totals) and adds what they do not: a receipt your buyer can check, buyer confirmation, and a public record of your real sales. It is free to start, Pro is ₦7,500 a month billed monthly, and it handles menus and files as well as products. Already using another tool? Record any order in Dawnova in seconds, however it was paid; only payments through Dawnova checkout get a Seal.',
+    a: 'Store apps like Bumpa are good at running a shop, and a payment link takes money. Dawnova does the everyday parts too (store page, orders, stock, customers, discount codes, expenses and profit) and adds what they do not: a receipt your buyer can check, buyer confirmation, and a public record of your real sales. It is free to start, Pro is ₦7,500 a month billed monthly, and it handles menus and files as well as products. Already using another tool? Record any order in Dawnova in seconds, however it was paid; only payments through Dawnova checkout get a Seal.',
   },
   {
     q: 'Can my kind of business use Dawnova?',
@@ -101,7 +101,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'When can I start?',
-    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Founding businesses get Pro free for their first 3 months, then pay ₦5,000 a month instead of ₦7,500 until March 2029, and keep a founding badge, in return for telling us honestly what works. Join the list and tell us what you sell.',
+    a: 'The beta opens to 100 founding businesses in March 2027, 20 from each kind of business, then opens to everyone on the list in waves. Founding businesses get Pro free for their first 3 months and keep a founding badge on their Proven profile, in return for telling us honestly what works. After that, they choose Free or Pro like everyone else. Join the list and tell us what you sell.',
   },
   {
     q: 'What happens to my data?',
@@ -178,19 +178,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Every kind of business */}
-        <section className="section section--sunken" id="for" aria-labelledby="for-title">
-          <div className="wrap">
-            <div className="for__head reveal">
-              <h2 id="for-title" className="h2">One Dawnova, whatever you sell.</h2>
-              <p className="lead">Pick your kind of business. You get the same checkout and Seal, with the tools that business needs.</p>
-            </div>
-            <BusinessTypes />
-          </div>
-        </section>
-
         {/* How it works */}
-        <section className="section" id="how" aria-labelledby="how-title">
+        <section className="section section--sunken" id="how" aria-labelledby="how-title">
           <div className="wrap">
             <h2 id="how-title" className="h2 center">From &quot;how do I pay?&quot; to proof, in one chat.</h2>
             <ol className="flow reveal">
@@ -265,8 +254,19 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Every kind of business */}
+        <section className="section" id="for" aria-labelledby="for-title">
+          <div className="wrap">
+            <div className="for__head reveal">
+              <h2 id="for-title" className="h2">One Dawnova, whatever you sell.</h2>
+              <p className="lead">Pick your kind of business. You get the same checkout and Seal, with the tools that business needs.</p>
+            </div>
+            <BusinessTypes />
+          </div>
+        </section>
+
         {/* Proven profile */}
-        <section className="section" aria-labelledby="proven-title">
+        <section className="section section--sunken" aria-labelledby="proven-title">
           <div className="wrap split reveal">
             <figure className="split__media">
               <article className="profile" aria-label="Example Proven profile">
@@ -304,17 +304,41 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Everyday tools */}
-        <section className="section section--sunken" aria-labelledby="tools-title">
-          <div className="wrap tools reveal">
-            <h2 id="tools-title" className="h2">And the everyday tools, done properly.</h2>
-            <dl className="tools__list">
-              <div><dt>Sales that add up</dt><dd>Paid and hand-recorded orders in one place, with today, this week and this month counted for you. Export it all any time.</dd></div>
-              <div><dt>Status cards</dt><dd>Turn a product into a WhatsApp Status image with its price and link in one tap.</dd></div>
-              <div><dt>One link for everything</dt><dd>Your shop, menu or files at one address buyers can order from.</dd></div>
-              <div><dt>Stock and customers</dt><dd>Stock counts itself down as you sell, and every customer and what they bought is in one list.</dd></div>
-            </dl>
-            <p className="tools__next">Coming during 2027, on every plan: invoices, expenses and profit, discount codes, and bookings for services and stays.</p>
+        {/* What ships in March */}
+        <section className="section" id="beta" aria-labelledby="beta-title">
+          <div className="wrap reveal">
+            <div className="beta__head">
+              <h2 id="beta-title" className="h2">What you get in March.</h2>
+              <p className="lead">The beta opens with all of this, on every plan. What comes after is listed too, so you know exactly where we are.</p>
+            </div>
+            <div className="beta">
+              <div className="beta__now">
+                <p className="beta__label"><span className="dot dot--now" aria-hidden="true" /> Ready for the beta, March 2027</p>
+                <ul className="checks beta__list">
+                  <li>Your store page at dawnova.shop/yourname</li>
+                  <li>Order links and checkout by transfer, card or USSD</li>
+                  <li>The Seal, and a page where anyone can check a receipt</li>
+                  <li>Buyer confirmation and your Proven profile</li>
+                  <li>Sales for today, this week and this month, hand-recorded orders included</li>
+                  <li>Stock that counts down, with low-stock alerts</li>
+                  <li>Every customer and what they bought</li>
+                  <li>Discount codes, expenses and profit</li>
+                  <li>Status cards for WhatsApp</li>
+                  <li>Menus with pre-order dates, and files sent the moment payment confirms</li>
+                  <li>Export everything, any time</li>
+                  <li>Help from a real person on WhatsApp, 9am to 9pm</li>
+                </ul>
+              </div>
+              <div className="beta__next">
+                <p className="beta__label"><span className="dot dot--next" aria-hidden="true" /> Next, during 2027</p>
+                <ul className="beta__later">
+                  <li>Invoices you can send before payment</li>
+                  <li>Bulk prices and a who-owes-what list for provision stores</li>
+                  <li>Bookings and deposits for salons, tutors, guest houses and shortlets</li>
+                  <li>Your own Dawnova account number, for cheaper transfers</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -332,7 +356,7 @@ export default function Home() {
                   <ul>
                     <li>Seal, buyer confirmation, Proven profile</li>
                     <li>Unlimited hand-recorded orders</li>
-                    <li>Receipts, stock counts and a customer list</li>
+                    <li>Stock, customers, discount codes, expenses and profit</li>
                     <li>Up to 100 listings: products, menu items, files or services</li>
                     <li>Shop page at dawnova.shop/yourname</li>
                   </ul>
@@ -353,7 +377,7 @@ export default function Home() {
             </div>
             <p className="plans__next">Running several branches or a bigger team? We are planning a Business plan. <a href={whatsappLink('Hello Dawnova, I am interested in the Business plan.')} target="_blank" rel="noopener noreferrer">Tell us what you need</a>.</p>
             <p className="fine">
-              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. Founding businesses pay less; see the offer below. Prices are reviewed once a year with 60 days&apos; notice; the free plan, free hand-recorded orders and the free Seal will not change.
+              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. The founding 100 get 3 months of Pro free. Prices are reviewed once a year with 60 days&apos; notice; the free plan, free hand-recorded orders and the free Seal will not change.
             </p>
           </div>
         </section>
@@ -397,7 +421,7 @@ export default function Home() {
           <div className="cta">
             <div>
               <h2 id="join-title" className="display">Be one of the founding 100.</h2>
-              <p className="lead">The beta opens in March 2027. Founding businesses get 3 months of Pro free and a lower price after that.</p>
+              <p className="lead">The beta opens in March 2027. Founding businesses get 3 months of Pro free and a founding badge on their Proven profile, in return for honest feedback.</p>
             </div>
             <div>
               <WaitlistForm id="join" />

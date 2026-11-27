@@ -56,20 +56,20 @@ const KINDS: Kind[] = [
       { label: 'Sent to your email and WhatsApp', muted: true },
     ],
     button: 'Pay and get it · ₦7,500',
-    tools: ['Files sent after payment, automatically', 'Codes for courses and events', 'A pay link for your bio', 'Sales by product'],
+    tools: ['Files sent after payment, automatically', 'Discount codes for launches', 'A pay link for your bio', 'Sales by product'],
     when: 'beta',
   },
   {
     key: 'provisions', tab: 'Provisions', title: 'Provision stores, wholesale, market traders',
-    line: 'Regular customers reorder in one tap. Bulk prices and who-owes-what sit in the same place.',
+    line: 'Add many items fast, keep stock right, and see what each regular buys. Bulk prices and a who-owes-what list follow during 2027.',
     shop: 'Mama Chika Provisions', slug: 'mamachika', place: 'Ilorin',
     rows: [
       { label: 'Noodles, carton of 40', value: '₦14,800' },
       { label: 'Evaporated milk, 12 tins', value: '₦9,600' },
       { label: 'Sugar 1kg × 5', value: '₦7,000' },
     ],
-    button: 'Reorder ₦31,400',
-    tools: ['Prices by quantity', 'One-tap reorder for regulars', 'Who owes what, in one list', 'Low stock alerts'],
+    button: 'Pay ₦31,400',
+    tools: ['Many items, quick to add', 'Stock that counts down, with low-stock alerts', 'Every customer and what they buy', 'Discount codes for regulars'],
     when: 'beta',
   },
   {
@@ -140,13 +140,13 @@ export default function BusinessTypes() {
 
       <div className="kinds__panel" role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${k.key}`} key={k.key}>
         <div className="kinds__copy">
-          <p className={`kinds__when ${k.when === 'beta' ? 'is-beta' : ''}`}>{k.when === 'beta' ? 'Can join the beta' : 'Coming later'}</p>
+          <p className={`kinds__when ${k.when === 'beta' ? 'is-beta' : ''}`}>{k.when === 'beta' ? 'In the beta, March 2027' : 'Coming during 2027'}</p>
           <h3>{k.title}</h3>
           <p className="kinds__line">{k.line}</p>
           <ul className="checks">
             {k.tools.map((t) => <li key={t}>{t}</li>)}
           </ul>
-          <p className="kinds__shared">Every type gets its own store page at dawnova.shop/yourname, plus checkout, the Seal, buyer confirmation, a Proven profile and sales that add up. The tools for each type arrive in stages through 2027.</p>
+          <p className="kinds__shared">Every type gets its own store page at dawnova.shop/yourname, plus checkout, the Seal, buyer confirmation, a Proven profile and sales that add up.</p>
         </div>
         <figure className="kinds__media">
           <div className="store">
