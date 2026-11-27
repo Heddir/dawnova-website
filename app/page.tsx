@@ -81,7 +81,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'What does it cost?',
-    a: 'The Free plan has no monthly fee, and there will always be a free plan. When a buyer pays through Dawnova checkout, Dawnova takes 0.5% of the order, never more than ₦500 an order and never more than ₦7,500 in a month, so Free never costs more than Pro. Pro is ₦7,500 a month and takes no Dawnova fee. Paystack charges its own fee on both plans. Orders you record yourself are never charged.',
+    a: 'The Free plan has no monthly fee, and there will always be a free plan. When a buyer pays through Dawnova checkout, Dawnova takes 0.5% of the order, never more than ₦500 an order. Once you sell more than about ₦1.5 million a month through checkout, Pro costs less, and Dawnova tells you when you reach that point. Pro is ₦7,500 a month and takes no Dawnova fee. Paystack charges its own fee on both plans. Orders you record yourself are never charged.',
   },
   {
     q: 'What is the Seal?',
@@ -346,13 +346,13 @@ export default function Home() {
         <section className="section" id="pricing" aria-labelledby="pricing-title">
           <div className="wrap">
             <h2 id="pricing-title" className="h2">Start free. Upgrade only when it pays.</h2>
-            <p className="lead">Free has no monthly bill: Dawnova takes a small fee only when a buyer pays through checkout, and Free never costs more than Pro. The Seal, buyer confirmation, your Proven profile and exporting your records are free on every plan.</p>
+            <p className="lead">Free has no monthly bill: Dawnova takes a small fee only when a buyer pays through checkout. As your sales grow, Pro costs less and does more, and we tell you when you get there. The Seal, buyer confirmation, your Proven profile and exporting your records are free on every plan.</p>
             <div className="pricing">
               <div className="plans">
                 <div className="plan">
                   <p className="plan__name">Free</p>
                   <p className="plan__price">₦0 <small>a month</small></p>
-                  <p className="plan__fee">0.5% on checkout payments, never more than ₦500 an order, and never more than ₦7,500 a month.</p>
+                  <p className="plan__fee">0.5% on checkout payments, never more than ₦500 an order.</p>
                   <ul>
                     <li>Seal, buyer confirmation, Proven profile</li>
                     <li>Store page at dawnova.shop/yourname</li>
@@ -379,7 +379,7 @@ export default function Home() {
             </div>
             <p className="plans__next">Running several branches or a bigger team? We are planning a Business plan. <a href={whatsappLink('Hello Dawnova, I am interested in the Business plan.')} target="_blank" rel="noopener noreferrer">Tell us what you need</a>.</p>
             <p className="fine">
-              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. The Seal and receipts always carry Dawnova&apos;s name on every plan, because that is what buyers check. The founding 100 get Pro free until the end of May 2027. Prices are reviewed once a year with 60 days&apos; notice. There will always be a free plan, and hand-recorded orders and the Seal stay free.
+              Paystack charges its own fee on both plans: 1.5% + ₦100, with the ₦100 waived under ₦2,500 and the total never more than ₦2,000. The Seal and receipts always carry Dawnova&apos;s name on every plan, because that is what buyers check. The founding 100 get Pro free until the end of May 2027. Dawnova tells you in any month that Pro would have cost you less. Prices are reviewed once a year with 60 days&apos; notice. There will always be a free plan, and hand-recorded orders and the Seal stay free.
             </p>
           </div>
         </section>

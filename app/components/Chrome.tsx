@@ -36,9 +36,9 @@ export function Footer() {
           <div>
             <h3>Product</h3>
             <ul>
-              <li><Link href="/#for">Who it&apos;s for</Link></li>
               <li><Link href="/#how">How it works</Link></li>
               <li><Link href="/#seal">The Seal</Link></li>
+              <li><Link href="/#for">Who it&apos;s for</Link></li>
               <li><Link href="/#pricing">Pricing</Link></li>
               <li><Link href="/#faq">FAQ</Link></li>
             </ul>

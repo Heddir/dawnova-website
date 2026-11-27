@@ -599,3 +599,4 @@ p { margin: 0; }
   .beta { grid-template-columns: 1fr; }
   .beta__list { grid-template-columns: 1fr; }
 }
+.pricing { align-items: start; }
